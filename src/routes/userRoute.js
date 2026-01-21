@@ -1,11 +1,10 @@
 const express = require ("express"); 
 const Router = express.Router; 
-Router.get  = ("/",(req,res) => {
-   
-})
-Router.post  = ("/:userId",(req,res) => {
-   
-})
+const {
+    getAlluser,createUser
+} = require ("../controllers/userController");
+Router.get  = ("/",getAlluser);
+Router.post  = ("/:userId",createUser);
 
 module.exports = Router;
  
