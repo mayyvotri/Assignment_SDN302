@@ -7,8 +7,8 @@ const {
   searchOrdersByDate,
 } = require("../controllers/orderController");
 
-router.post("/addorder", auth, addOrder); // POST /orders
-router.get("/", getAllOrders); // GET /orders
-router.get("/byDate", searchOrdersByDate); // GET /ordersByDate
+router.post("/addorder", auth, addOrder);
+router.get("/", getAllOrders);
+router.get("/byDate", searchOrdersByDate);
 
 module.exports = router;

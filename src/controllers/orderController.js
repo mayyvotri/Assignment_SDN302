@@ -4,25 +4,21 @@ const { ObjectId } = require("mongodb");
 const addOrder = async (req, res) => {
   try {
     const { laptopId, quantity } = req.body;
-    const userId = req.userId; // 🔥 TỪ JWT
-    console.log(">>> check laptopid", laptopId);
+    const userId = req.userId;
+
     const db = GET_DB();
 
-    // tìm laptop
     const laptop = await db.collection("laptops").findOne({
-      _id: laptopId,
+      _id: new ObjectId(laptopId),
     });
 
     if (!laptop) {
       return res.status(404).json({ message: "Laptop not found" });
     }
 
-    // kiểm tra stock
     if (laptop.stockQuantity < quantity) {
       return res.status(400).json({ message: "Not enough stock" });
     }
-
-    // trừ stock
     await db
       .collection("laptops")
       .updateOne(
@@ -30,7 +26,6 @@ const addOrder = async (req, res) => {
         { $inc: { stockQuantity: -quantity } },
       );
 
-    // tạo order
     const result = await db.collection("orders").insertOne({
       userId: new ObjectId(userId),
       laptopId: new ObjectId(laptopId),
