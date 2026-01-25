@@ -1,10 +1,18 @@
-const express = require ("express"); 
-const Router = express.Router; 
+const express = require("express");
+const router = express.Router();
 const {
-    getAlluser,createUser
-} = require ("../controllers/userController");
-Router.get  = ("/",getAlluser);
-Router.post  = ("/:userId",createUser);
+  getAlluser,
+  createUser,
+  deleteUser,
+  loginUser,
+} = require("../controllers/userController");
 
-module.exports = Router;
- 
+// GET /user/getall
+router.get("/getall", getAlluser);
+
+// POST /user/create
+router.post("/create", createUser);
+router.delete("/:userId", deleteUser);
+router.post("/login", loginUser);
+
+module.exports = router;
