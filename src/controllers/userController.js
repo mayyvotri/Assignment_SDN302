@@ -78,21 +78,18 @@ const loginUser = async (req, res) => {
     const { username, password } = req.body;
     const db = GET_DB();
 
-    // tìm user
     const user = await db.collection("users").findOne({ username });
 
     if (!user) {
       return res.status(400).json({ message: "Invalid username or password" });
     }
 
-    // so sánh mật khẩu
     const isMatch = await bcrypt.compare(password, user.isPassword);
 
     if (!isMatch) {
       return res.status(400).json({ message: "Invalid username or password" });
     }
 
-    // tạo token
     const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
       expiresIn: "1h",
     });

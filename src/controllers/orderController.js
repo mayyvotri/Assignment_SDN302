@@ -72,7 +72,6 @@ const getAllOrders = async (req, res) => {
   }
 };
 
-// search order by date
 const searchOrdersByDate = async (req, res) => {
   try {
     const { start, end } = req.query;
@@ -80,7 +79,6 @@ const searchOrdersByDate = async (req, res) => {
     const startDate = new Date(start);
     const endDate = new Date(end);
 
-    // validate
     if (startDate >= endDate) {
       return res.status(400).json({
         message: "Invalid date range",
